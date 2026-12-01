@@ -6,9 +6,9 @@ Parte del proyecto **snowy**.
 
 ## Where the documentation is
 
-- For this repo: `../snowy-docs/repos/snowy-wp/`
-- Decisions that affect only this repo: `../snowy-docs/repos/snowy-wp/decisions.md`
-- Decisions that cross several: `../snowy-docs/decisions/index.md`
+- For this repo: `../../docs/projects/snowy/repos/snowy-wp/`
+- Decisions that affect only this repo: `../../docs/projects/snowy/repos/snowy-wp/decisions.md`
+- Decisions that cross several: `../../docs/projects/snowy/decisions/index.md`
 
 No documentation lives in here. If you are going to write some, it goes there.
 
@@ -50,6 +50,6 @@ commit.
 - No comments that narrate what the code already says. The why goes in the
   documentation.
 
-Full rules and cross-cutting context: @../snowy-docs/CLAUDE.md
+Full rules and cross-cutting context: @../../docs/projects/snowy/CLAUDE.md
 
 <!-- crux:end -->
