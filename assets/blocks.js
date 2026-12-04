@@ -250,6 +250,65 @@
 			],
 		},
 		{
+			name: 'snowy/aire',
+			title: __( 'Snowy · Calidad del aire', 'snowy-wp' ),
+			description: __(
+				'Índice europeo con su nivel, más PM2,5, PM10, ozono y NO₂. Se ubica solo en el centro de tus estaciones.',
+				'snowy-wp'
+			),
+			keywords: [ 'snowy', 'aire', 'calidad', 'contaminacion' ],
+			attributes: {
+				lat: { type: 'string', default: '' },
+				lon: { type: 'string', default: '' },
+			},
+			panel: __( 'Punto', 'snowy-wp' ),
+			controls: [
+				{
+					type: 'text',
+					attr: 'lat',
+					label: __( 'Latitud', 'snowy-wp' ),
+					help: __( 'Vacío usa el centro de la región configurada.', 'snowy-wp' ),
+				},
+				{ type: 'text', attr: 'lon', label: __( 'Longitud', 'snowy-wp' ) },
+			],
+		},
+		{
+			name: 'snowy/polen',
+			title: __( 'Snowy · Polen', 'snowy-wp' ),
+			description: __(
+				'Gramíneas, olivo, abedul, aliso, artemisa y ambrosía, con su nivel de riesgo.',
+				'snowy-wp'
+			),
+			keywords: [ 'snowy', 'polen', 'alergia' ],
+			attributes: {
+				lat: { type: 'string', default: '' },
+				lon: { type: 'string', default: '' },
+				todos: { type: 'string', default: 'no' },
+			},
+			panel: __( 'Opciones', 'snowy-wp' ),
+			controls: [
+				{
+					type: 'toggle',
+					attr: 'todos',
+					label: __( 'Listar también los que están a cero', 'snowy-wp' ),
+					help: __( 'Por defecto solo salen los que tienen presencia.', 'snowy-wp' ),
+					toValue: function ( on ) {
+						return on ? 'si' : 'no';
+					},
+					fromValue: function ( v ) {
+						return v === 'si';
+					},
+				},
+				{
+					type: 'text',
+					attr: 'lat',
+					label: __( 'Latitud', 'snowy-wp' ),
+					help: __( 'Vacío usa el centro de la región configurada.', 'snowy-wp' ),
+				},
+				{ type: 'text', attr: 'lon', label: __( 'Longitud', 'snowy-wp' ) },
+			],
+		},
+		{
 			name: 'snowy/estacion',
 			title: __( 'Snowy · Ficha de estación', 'snowy-wp' ),
 			description: __(
