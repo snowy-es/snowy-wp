@@ -4,7 +4,7 @@ Tags: meteorologia, tiempo, estaciones, aemet, avisos
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.13.2
+Stable tag: 2.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,13 @@ evita que un artículo de hace un mes muestre la temperatura de hoy.
 Las fuentes se sirven desde el propio plugin, nunca desde un servicio externo.
 
 == Changelog ==
+
+= 2.14.0 =
+* La cota de nieve pide siete días y trae las franjas de seis horas, con cuántos modelos tienen datos y cuántos prevén precipitación.
+
+= 2.13.3 =
+* El pie cita cada red con el texto que pide: AEMET, SAIH Ebro, SIAR, SIAR La Rioja y Meteocat.
+* `[snowy_estacion]` ya no dice «medido por Snowy» en las estaciones de otras redes.
 
 = 2.13.2 =
 * `[snowy_prevision]`: los días van en una sola fila que se desliza cuando no caben, en lugar de una lista larga en el móvil.

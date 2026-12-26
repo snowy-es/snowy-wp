@@ -296,10 +296,12 @@ function snowy_wp_join_models($modelos)
 
 const SNOWY_WP_TTL_SNOW_LINE = HOUR_IN_SECONDS;
 
+const SNOWY_WP_SNOW_LINE_DAYS = 7;
+
 /**
- * La cota de nieve de hoy y los cuatro días siguientes en una rejilla de 0,1° sobre la
- * región (/snow/line): la más baja con precipitación de cada punto, la más baja del día y
- * los litros. La calcula Snowy con la isocero de sus modelos.
+ * La cota de nieve de hoy y los seis días siguientes en una rejilla de 0,1° sobre la región
+ * (/snow/line). Cada punto lleva sus franjas de seis horas, con cuántos modelos tienen datos,
+ * cuántos prevén precipitación y la cota de cada uno.
  */
 function snowy_wp_snow_line($region)
 {
@@ -308,8 +310,8 @@ function snowy_wp_snow_line($region)
         return [];
     }
 
-    return snowy_wp_cached('snow_line_' . $region, SNOWY_WP_TTL_SNOW_LINE, static function () use ($region) {
-        $raw = snowy_wp_get('/snow/line?' . http_build_query(['region' => $region]), 25);
+    return snowy_wp_cached('snow_line_v2_' . $region, SNOWY_WP_TTL_SNOW_LINE, static function () use ($region) {
+        $raw = snowy_wp_get('/snow/line?' . http_build_query(['region' => $region, 'days' => SNOWY_WP_SNOW_LINE_DAYS]), 25);
         if (!is_array($raw) || empty($raw['days']) || !is_array($raw['days'])) {
             return null;
         }
@@ -321,7 +323,7 @@ function snowy_wp_snow_line($region)
             }
             $cells = [];
             foreach ((array) $day['cells'] as $cell) {
-                if (!isset($cell['lat'], $cell['lon'])) {
+                if (!isset($cell['lat'], $cell['lon']) || empty($cell['slots'])) {
                     continue;
                 }
                 $cells[] = [
@@ -330,7 +332,11 @@ function snowy_wp_snow_line($region)
                     'snowLine'  => isset($cell['snowLineM']) ? (int) $cell['snowLineM'] : null,
                     'lowest'    => isset($cell['lowestM']) ? (int) $cell['lowestM'] : null,
                     'precip'    => (float) ($cell['precipitationMm'] ?? 0),
+                    'slots'     => array_map('snowy_wp_snow_line_slot', array_values((array) $cell['slots'])),
                 ];
+            }
+            if (!$cells) {
+                continue;
             }
             $days[] = [
                 'date'      => (string) $day['date'],
@@ -344,8 +350,22 @@ function snowy_wp_snow_line($region)
             'region'         => (string) ($raw['region'] ?? $region),
             'generatedAt'    => (string) ($raw['generatedAt'] ?? ''),
             'gridDegrees'    => (float) ($raw['gridDegrees'] ?? 0.1),
-            'belowFreezingM' => (int) ($raw['belowFreezingM'] ?? 300),
+            'slotHours'      => (int) ($raw['slotHours'] ?? 6),
+            'models'         => array_map('strval', (array) ($raw['models'] ?? [])),
             'days'           => $days,
         ] : null;
     });
+}
+
+function snowy_wp_snow_line_slot($slot)
+{
+    return [
+        'startsAt' => (string) ($slot['startsAt'] ?? ''),
+        'models'   => (int) ($slot['models'] ?? 0),
+        'wet'      => (int) ($slot['wetModels'] ?? 0),
+        'precip'   => (float) ($slot['precipitationMm'] ?? 0),
+        'snowLine' => isset($slot['snowLineM']) ? (int) $slot['snowLineM'] : null,
+        'rainLine' => isset($slot['rainLineM']) ? (int) $slot['rainLineM'] : null,
+        'lines'    => array_map('intval', (array) ($slot['modelLinesM'] ?? [])),
+    ];
 }

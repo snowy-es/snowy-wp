@@ -24,8 +24,9 @@ if (!defined('ABSPATH')) {
         <?php echo snowy_wp_network_badge($station['network'] ?? ''); ?>
         <?php printf(
             /* translators: %s: enlace a snowy.es */
-            esc_html__('· medido por %s', 'snowy-wp'),
+            esc_html__('Dato reunido por %s.', 'snowy-wp'),
             '<a href="' . esc_url(SNOWY_WP_SITE) . '" target="_blank" rel="noopener"><strong>Snowy</strong></a>'
         ); ?>
+        <?php echo esc_html(snowy_wp_network_notices([$station])); ?>
     </p>
 </aside>
