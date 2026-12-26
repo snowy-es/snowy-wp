@@ -251,7 +251,10 @@ function snowy_wp_stations()
  */
 function snowy_wp_station_today($station)
 {
-    if (!empty($station['lastUpdate']) && wp_date('Y-m-d', intdiv((int) $station['lastUpdate'], 1000)) !== wp_date('Y-m-d')) {
+    static $midnight = null;
+    $midnight = $midnight ?? (new DateTimeImmutable('today', wp_timezone()))->getTimestamp();
+
+    if (!empty($station['lastUpdate']) && $station['lastUpdate'] < $midnight * 1000) {
         $station['precipitation'] = null;
     }
 

@@ -112,6 +112,11 @@ function snowy_wp_credit($note = '')
         esc_html(snowy_wp_networks_text($stations))
     );
 
+    if (!$count) {
+        /* translators: %s: enlace a Snowy */
+        $text = sprintf(__('Datos reunidos por %s.', 'snowy-wp'), $link);
+    }
+
     // La hora que se anuncia es la de la medida, no la de la visita: con la
     // copia de seguridad en juego el dato puede tener horas, y decir "ahora"
     // seria falso.
