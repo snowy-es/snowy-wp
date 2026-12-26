@@ -20,6 +20,7 @@ if (!defined('ABSPATH')) {
         ?></span>
     </div>
     <?php endif; ?>
+    <div class="snowy-wp-scroll snowy-wp-days-scroll" role="group" aria-label="<?php esc_attr_e('Previsión por días, deslizable', 'snowy-wp'); ?>" tabindex="0">
     <ul class="snowy-wp-days">
         <?php foreach ($forecast['dias'] as $i => $dia) : ?>
             <?php
@@ -60,6 +61,7 @@ if (!defined('ABSPATH')) {
             </li>
         <?php endforeach; ?>
     </ul>
+    </div>
     <p class="snowy-wp-credit"><?php
         $modelos = '<strong>' . esc_html(snowy_wp_join_models($forecast['modelos'])) . '</strong>';
         if ($forecast['total'] > 1) {
