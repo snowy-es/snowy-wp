@@ -4,7 +4,7 @@ Tags: meteorologia, tiempo, estaciones, aemet, avisos
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.13.1
+Stable tag: 2.13.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,9 @@ evita que un artículo de hace un mes muestre la temperatura de hoy.
 Las fuentes se sirven desde el propio plugin, nunca desde un servicio externo.
 
 == Changelog ==
+
+= 2.13.2 =
+* `[snowy_prevision]`: los días van en una sola fila que se desliza cuando no caben, en lugar de una lista larga en el móvil.
 
 = 2.13.1 =
 * La previsión ya no llama «Hoy» al día anterior en el rato posterior a medianoche: los días pasados se descartan al pintar.
