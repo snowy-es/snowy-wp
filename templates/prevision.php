@@ -38,18 +38,10 @@ if (!defined('ABSPATH')) {
                     <span><?php echo esc_html(snowy_wp_temp($dia['tmin'])); ?></span>
                 </p>
                 <p class="snowy-wp-day-extra">
-                    <span class="snowy-wp-day-rain<?php echo $dia['lluvia'] > 0 ? ' is-wet' : ''; ?>"<?php echo $forecast['total'] > 1 ? ' title="' . esc_attr(sprintf(
-                        /* translators: 1: modelos que predicen lluvia, 2: modelos consultados */
-                        __('%1$s de %2$s modelos predicen precipitación', 'snowy-wp'),
-                        $dia['conLluvia'],
-                        $forecast['total']
-                    )) . '"' : ''; ?>>
-                        <?php echo esc_html($dia['lluvia']); ?> %<?php
-                            echo $dia['mm'] !== null && (float) $dia['mm'] > 0
-                                ? esc_html(' · ' . number_format((float) $dia['mm'], 1, ',', '.') . ' mm')
-                                : '';
-                        ?>
-                    </span>
+                    <span class="snowy-wp-day-rain<?php echo $dia['conLluvia'] > 0 ? ' is-wet' : ''; ?>"><?php echo esc_html(snowy_wp_rain_models_text($dia['conLluvia'], $forecast['total'])); ?></span>
+                    <?php if ($dia['mm'] !== null && (float) $dia['mm'] > 0) : ?>
+                        <span><?php echo esc_html(number_format((float) $dia['mm'], 1, ',', '.') . ' mm'); ?></span>
+                    <?php endif; ?>
                     <?php if ($dia['racha'] !== null) : ?>
                         <span><?php echo esc_html(snowy_wp_speed($dia['racha'], 0)); ?></span>
                     <?php endif; ?>
@@ -75,6 +67,12 @@ if (!defined('ABSPATH')) {
                 /* translators: %s: lista de modelos, por ejemplo ECMWF, GFS e ICON */
                 esc_html__('Consenso de %s, los mismos modelos que cruza Snowy: el valor lo da el primero y los otros miden cuánto se ponen de acuerdo.', 'snowy-wp'),
                 $modelos
+            );
+            echo ' ';
+            printf(
+                /* translators: %s: modelo que da los milímetros */
+                esc_html__('Cuenta como lluvia más de 0,1 mm en el día, y los milímetros son los de %s.', 'snowy-wp'),
+                esc_html($forecast['modelos'][0] ?? '')
             );
         } else {
             printf(

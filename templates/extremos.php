@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
             <tbody>
             <?php foreach ($column['stations'] as $s) : ?>
                 <tr>
-                    <td><?php echo snowy_wp_station_link($s); ?></td>
+                    <td><?php echo snowy_wp_station_link($s); ?><span class="snowy-wp-net-inline"><?php echo esc_html(snowy_wp_network_label($s['network'] ?? '')); ?></span></td>
                     <td class="snowy-wp-val"><?php echo esc_html(snowy_wp_temp($s['today'][$column['field']])); ?></td>
                     <td><?php echo snowy_wp_network_badge($s['network'] ?? ''); ?></td>
                 </tr>

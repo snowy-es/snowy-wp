@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 ?>
 <aside class="<?php echo esc_attr($classes); ?>">
     <?php if ($show_head) : ?>
-    <p class="snowy-wp-card-eyebrow"><?php esc_html_e('Dato en vivo · red de Snowy', 'snowy-wp'); ?></p>
+    <p class="snowy-wp-card-eyebrow"><?php esc_html_e('Dato en vivo', 'snowy-wp'); ?></p>
     <?php endif; ?>
     <<?php echo esc_attr($tag); ?> class="snowy-wp-card-title"><?php echo snowy_wp_station_link($station); ?></<?php echo esc_attr($tag); ?>>
     <div class="snowy-wp-card-grid">

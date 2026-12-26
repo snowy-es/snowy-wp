@@ -10,23 +10,23 @@ if (!defined('ABSPATH')) {
     <span class="snowy-wp-tag"><?php echo esc_html($frozen ? __('dato histórico', 'snowy-wp') : __('en vivo', 'snowy-wp')); ?></span>
 </div>
 <?php endif; ?>
-<div class="snowy-wp-scroll"><table class="snowy-wp-table snowy-wp-estaciones">
+<div class="snowy-wp-scroll"><table class="snowy-wp-table snowy-wp-estaciones" data-snowy-sortable>
     <thead><tr>
-        <th><?php esc_html_e('Estación', 'snowy-wp'); ?></th>
-        <th><?php esc_html_e('Ahora', 'snowy-wp'); ?></th>
-        <th><?php esc_html_e('Máx.', 'snowy-wp'); ?></th>
-        <th><?php esc_html_e('Mín.', 'snowy-wp'); ?></th>
-        <th><?php esc_html_e('Humedad', 'snowy-wp'); ?></th>
-        <th><?php esc_html_e('Red', 'snowy-wp'); ?></th>
+        <th scope="col" data-sort="text"><?php esc_html_e('Estación', 'snowy-wp'); ?></th>
+        <?php foreach ($columns as $column) : ?>
+        <th scope="col" data-sort="number"><?php echo esc_html($column['label']); ?></th>
+        <?php endforeach; ?>
+        <th scope="col" data-sort="text"><?php esc_html_e('Red', 'snowy-wp'); ?></th>
     </tr></thead>
     <tbody>
     <?php foreach ($stations as $s) : ?>
         <tr>
-            <td><?php echo snowy_wp_station_link($s); ?></td>
-            <td class="snowy-wp-val"><?php echo esc_html(snowy_wp_temp($s['current'] ?? null)); ?></td>
-            <td><?php echo esc_html(snowy_wp_temp($s['today']['tmax'] ?? null)); ?></td>
-            <td><?php echo esc_html(snowy_wp_temp($s['today']['tmin'] ?? null)); ?></td>
-            <td><?php echo isset($s['humidity']) && $s['humidity'] !== null ? esc_html($s['humidity']) . ' %' : '—'; ?></td>
+            <td><?php echo snowy_wp_station_link($s); ?><span class="snowy-wp-net-inline"><?php echo esc_html(snowy_wp_network_label($s['network'] ?? '')); ?></span></td>
+            <?php foreach ($columns as $key => $column) : ?>
+            <?php $value = snowy_wp_station_value($s, $key, $day); ?>
+            <?php $style = (string) apply_filters('snowy_wp_station_cell_style', '', $key, $value); ?>
+            <td class="<?php echo esc_attr(trim(($key === 'current' ? 'snowy-wp-val' : '') . ($style !== '' ? ' has-scale' : ''))); ?>"<?php echo $style !== '' ? ' style="' . esc_attr($style) . '"' : ''; ?> data-value="<?php echo esc_attr($value ?? ''); ?>"><span><?php echo snowy_wp_station_cell($s, $key, $value); ?></span></td>
+            <?php endforeach; ?>
             <td><?php echo snowy_wp_network_badge($s['network'] ?? ''); ?></td>
         </tr>
     <?php endforeach; ?>

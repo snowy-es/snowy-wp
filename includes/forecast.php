@@ -129,6 +129,29 @@ function snowy_wp_forecast_view($consensus)
     ];
 }
 
+/**
+ * Cuántos modelos prevén lluvia, en palabras. Un porcentaje se lee como la
+ * probabilidad de que llueva, y con tres modelos solo es un recuento.
+ */
+function snowy_wp_rain_models_text($with_rain, $total)
+{
+    $with_rain = (int) $with_rain;
+    $total = (int) $total;
+    if ($total <= 1) {
+        return $with_rain > 0 ? __('Prevé lluvia', 'snowy-wp') : __('No prevé lluvia', 'snowy-wp');
+    }
+    if ($with_rain === 0) {
+        return __('Ningún modelo prevé lluvia', 'snowy-wp');
+    }
+
+    return sprintf(
+        /* translators: 1: modelos que prevén lluvia, 2: modelos consultados */
+        _n('%1$d de %2$d modelos prevé lluvia', '%1$d de %2$d modelos prevén lluvia', $with_rain, 'snowy-wp'),
+        $with_rain,
+        $total
+    );
+}
+
 function snowy_wp_confidence_view($level)
 {
     if ($level === 'high') {
