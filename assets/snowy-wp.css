@@ -98,7 +98,7 @@ th[aria-sort=ascending] .snowy-wp-sort::after{transform:translateY(-2px) rotate(
 .snowy-wp-sort:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
 .snowy-wp-net-inline{display:none;font-size:.75rem;line-height:1.4;color:var(--sn-mute)}
 @media(max-width:1023px){
-  .snowy-wp-net-inline{display:block}
+  .snowy-wp-estaciones .snowy-wp-net-inline{display:block}
   .snowy-wp-estaciones th:last-child,.snowy-wp-estaciones td:last-child{display:none}
 }
 .snowy-wp-none{font-weight:400;color:var(--sn-mute);font-size:.8rem;white-space:nowrap}
