@@ -4,7 +4,7 @@ Tags: meteorologia, tiempo, estaciones, aemet, avisos
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.12.1
+Stable tag: 2.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,13 @@ evita que un artículo de hace un mes muestre la temperatura de hoy.
 Las fuentes se sirven desde el propio plugin, nunca desde un servicio externo.
 
 == Changelog ==
+
+= 2.13.0 =
+* Cada estación lleva el nombre de su red (AEMET, SIAR La Rioja, SAIH Ebro, Meteocat…) y el pie dice de qué redes salen los datos.
+* `[snowy_estaciones]`: lluvia desde las 00:00 y racha máxima del día, columnas que se ordenan y «Sin sensor» en los
+  pluviómetros, que no miden nada más.
+* `[snowy_prevision]`: «1 de 3 modelos prevé lluvia» en lugar de «33 %», que se leía como una probabilidad, y el pie dice
+  desde qué cantidad cuenta como lluvia y de qué modelo son los milímetros.
 
 = 2.12.1 =
 * Bloques «Snowy · Calidad del aire» y «Snowy · Polen» en el editor: estaban registrados como bloque pero no se podían insertar.

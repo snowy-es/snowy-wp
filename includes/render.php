@@ -5,11 +5,17 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * La red americana no se nombra nunca de cara al lector: sus estaciones son de
- * la red de Snowy, que es de donde las saca el lector.
+ * Redes de origen con su nombre. La de aficionados es la red de Snowy y se
+ * llama así: el proveedor por el que llega no se nombra.
  */
 const SNOWY_WP_NETWORK_LABELS = [
-    'AEMET' => 'AEMET',
+    'AEMET'         => 'AEMET',
+    'SIAR'          => 'SiAR',
+    'SIAR_LA_RIOJA' => 'SIAR La Rioja',
+    'SAIH_EBRO'     => 'SAIH Ebro',
+    'METEOCAT'      => 'Meteocat',
+    'EUSKALMET'     => 'Euskalmet',
+    'METEOGALICIA'  => 'MeteoGalicia',
 ];
 
 function snowy_wp_network_label($network)
@@ -23,6 +29,30 @@ function snowy_wp_network_badge($network)
         '<span class="snowy-wp-net%s">%s</span>',
         isset(SNOWY_WP_NETWORK_LABELS[$network]) ? ' is-official' : '',
         esc_html(snowy_wp_network_label($network))
+    );
+}
+
+/**
+ * Las redes de unas estaciones, de la que más aporta a la que menos: «SAIH
+ * Ebro, SIAR La Rioja, Snowy y AEMET».
+ */
+function snowy_wp_networks_text($stations)
+{
+    $counts = array_count_values(array_map(static function ($station) {
+        return snowy_wp_network_label($station['network'] ?? '');
+    }, $stations));
+    arsort($counts);
+    $names = array_keys($counts);
+    if (count($names) < 2) {
+        return (string) ($names[0] ?? '');
+    }
+    $last = array_pop($names);
+
+    return sprintf(
+        /* translators: 1: redes separadas por comas, 2: última red */
+        __('%1$s y %2$s', 'snowy-wp'),
+        implode(', ', $names),
+        $last
     );
 }
 
@@ -63,21 +93,23 @@ function snowy_wp_speed($value, $decimals = 1)
  */
 function snowy_wp_credit($note = '')
 {
-    $count  = count(snowy_wp_stations());
+    $stations = snowy_wp_stations();
+    $count  = count($stations);
     $region = snowy_wp_region_label();
     $link   = sprintf('<a href="%s" target="_blank" rel="noopener"><strong>Snowy</strong></a>', SNOWY_WP_SITE);
 
     $text = sprintf(
-        /* translators: 1: numero de estaciones, 2: nombre de la region, 3: enlace a Snowy */
+        /* translators: 1: numero de estaciones, 2: nombre de la region, 3: enlace a Snowy, 4: redes de origen */
         _n(
-            'Dato de %1$s estación de %2$s de la red de %3$s.',
-            'Datos de %1$s estaciones de %2$s de la red de %3$s.',
+            'Dato de %1$s estación de %2$s (%4$s), reunido por %3$s.',
+            'Datos de %1$s estaciones de %2$s (%4$s), reunidos por %3$s.',
             $count,
             'snowy-wp'
         ),
         esc_html($count),
         esc_html($region),
-        $link
+        $link,
+        esc_html(snowy_wp_networks_text($stations))
     );
 
     // La hora que se anuncia es la de la medida, no la de la visita: con la
