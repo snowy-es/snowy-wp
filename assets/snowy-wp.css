@@ -96,6 +96,11 @@ th[aria-sort] .snowy-wp-sort{color:var(--sn-ink)}
 th[aria-sort] .snowy-wp-sort::after{opacity:1}
 th[aria-sort=ascending] .snowy-wp-sort::after{transform:translateY(-2px) rotate(180deg)}
 .snowy-wp-sort:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.snowy-wp-net-inline{display:none;font-size:.75rem;line-height:1.4;color:var(--sn-mute)}
+@media(max-width:1023px){
+  .snowy-wp-net-inline{display:block}
+  .snowy-wp-estaciones th:last-child,.snowy-wp-estaciones td:last-child{display:none}
+}
 .snowy-wp-none{font-weight:400;color:var(--sn-mute);font-size:.8rem;white-space:nowrap}
 .snowy-wp-table td{padding:.7rem 1.25rem;border-bottom:1px solid var(--sn-line-soft);color:var(--sn-ink);vertical-align:middle}
 .snowy-wp-table tbody tr:last-child td{border-bottom:0}
