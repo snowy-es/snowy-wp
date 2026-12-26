@@ -4,7 +4,7 @@ Tags: meteorologia, tiempo, estaciones, aemet, avisos
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.13.0
+Stable tag: 2.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,9 @@ evita que un artículo de hace un mes muestre la temperatura de hoy.
 Las fuentes se sirven desde el propio plugin, nunca desde un servicio externo.
 
 == Changelog ==
+
+= 2.13.1 =
+* La previsión ya no llama «Hoy» al día anterior en el rato posterior a medianoche: los días pasados se descartan al pintar.
 
 = 2.13.0 =
 * Cada estación lleva el nombre de su red (AEMET, SIAR La Rioja, SAIH Ebro, Meteocat…) y el pie dice de qué redes salen los datos.

@@ -93,15 +93,35 @@ function snowy_wp_location($slug)
  */
 function snowy_wp_forecast($lat, $lon, $days)
 {
-    return snowy_wp_cached('fc2_' . md5("$lat|$lon|$days"), SNOWY_WP_TTL_FORECAST, static function () use ($lat, $lon, $days) {
+    // Un día de más, para que al descartar el de ayer sigan saliendo los pedidos.
+    $view = snowy_wp_cached('fc3_' . md5("$lat|$lon|$days"), SNOWY_WP_TTL_FORECAST, static function () use ($lat, $lon, $days) {
         $consensus = snowy_wp_get('/weather/forecast/consensus?' . http_build_query([
             'lat'  => $lat,
             'lon'  => $lon,
-            'days' => $days,
+            'days' => $days + 1,
         ]));
 
         return isset($consensus['days']) && $consensus['days'] ? snowy_wp_forecast_view($consensus) : null;
     });
+
+    return snowy_wp_forecast_from_today($view, wp_date('Y-m-d', null, new DateTimeZone('Europe/Madrid')), $days);
+}
+
+/**
+ * La copia guardada antes de medianoche empieza en el día anterior, y las
+ * plantillas llaman «Hoy» al primero de la lista.
+ */
+function snowy_wp_forecast_from_today($view, $today, $days)
+{
+    if (empty($view['dias'])) {
+        return $view;
+    }
+
+    $view['dias'] = array_slice(array_filter($view['dias'], static function ($dia) use ($today) {
+        return $dia['fecha'] >= $today;
+    }), 0, $days);
+
+    return $view;
 }
 
 function snowy_wp_forecast_view($consensus)
