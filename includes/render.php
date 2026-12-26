@@ -18,6 +18,21 @@ const SNOWY_WP_NETWORK_LABELS = [
     'METEOGALICIA'  => 'MeteoGalicia',
 ];
 
+const SNOWY_WP_NETWORK_NOTICES = [
+    'AEMET'         => '© AEMET.',
+    'SAIH_EBRO'     => 'Fuente: SAIH Ebro, Confederación Hidrográfica del Ebro (datos provisionales).',
+    'SIAR'          => 'Fuente: Sistema de Información Agroclimática para el Regadío. MAPA.',
+    'SIAR_LA_RIOJA' => 'Información climática generada por el Gobierno de La Rioja. Consejería de Agricultura, Ganadería, Mundo Rural, Territorio y Población. Acceso público y gratuito a través de la web: http://www.larioja.org/siar',
+    'METEOCAT'      => 'Generalitat de Catalunya. Servei Meteorològic de Catalunya.',
+];
+
+function snowy_wp_network_notices($stations)
+{
+    $networks = array_flip(array_column($stations, 'network'));
+
+    return implode(' ', array_intersect_key(SNOWY_WP_NETWORK_NOTICES, $networks));
+}
+
 function snowy_wp_network_label($network)
 {
     return SNOWY_WP_NETWORK_LABELS[$network] ?? 'Snowy';
@@ -137,7 +152,7 @@ function snowy_wp_credit($note = '')
         );
     }
 
-    return '<p class="snowy-wp-credit">' . esc_html($note) . $text . ' ' . $when . '</p>';
+    return '<p class="snowy-wp-credit">' . esc_html($note) . $text . ' ' . $when . ' ' . esc_html(snowy_wp_network_notices($stations)) . '</p>';
 }
 
 /**
