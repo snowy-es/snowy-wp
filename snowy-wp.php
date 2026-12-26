@@ -76,7 +76,6 @@ require_once SNOWY_WP_DIR . 'includes/render.php';
 require_once SNOWY_WP_DIR . 'includes/templates.php';
 require_once SNOWY_WP_DIR . 'includes/assets.php';
 require_once SNOWY_WP_DIR . 'includes/sparkline.php';
-require_once SNOWY_WP_DIR . 'includes/station-table.php';
 require_once SNOWY_WP_DIR . 'includes/shortcodes.php';
 require_once SNOWY_WP_DIR . 'includes/environment.php';
 require_once SNOWY_WP_DIR . 'includes/rankings.php';

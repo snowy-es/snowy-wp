@@ -6,14 +6,14 @@ if (!defined('ABSPATH')) {
 
 const SNOWY_WP_KIND_RAIN_GAUGE = 'RAIN_GAUGE';
 
-function snowy_wp_station_columns()
+function snowy_wp_station_columns($frozen = false)
 {
     return [
         'current'  => ['label' => __('Ahora', 'snowy-wp')],
         'tmax'     => ['label' => __('Máx.', 'snowy-wp')],
         'tmin'     => ['label' => __('Mín.', 'snowy-wp')],
-        'rain'     => ['label' => __('Lluvia hoy (l/m²)', 'snowy-wp')],
-        'gust'     => ['label' => __('Racha hoy (km/h)', 'snowy-wp')],
+        'rain'     => ['label' => $frozen ? __('Lluvia (l/m²)', 'snowy-wp') : __('Lluvia hoy (l/m²)', 'snowy-wp')],
+        'gust'     => ['label' => $frozen ? __('Racha (km/h)', 'snowy-wp') : __('Racha hoy (km/h)', 'snowy-wp')],
         'humidity' => ['label' => __('Humedad', 'snowy-wp')],
     ];
 }

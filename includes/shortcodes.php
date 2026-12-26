@@ -4,6 +4,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/columns.php';
+
 /**
  * [snowy_extremos] — maximas y minimas del dia.
  *
@@ -84,7 +86,7 @@ function snowy_wp_shortcode_estaciones($atts = [])
         'stations' => $stations,
         'frozen'   => $frozen,
         'ts'       => $ts,
-        'columns'  => snowy_wp_station_columns(),
+        'columns'  => snowy_wp_station_columns($frozen),
         'day'      => wp_date('Y-m-d', $ts ?: null),
     ], $atts);
 }

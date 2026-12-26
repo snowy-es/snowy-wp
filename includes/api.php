@@ -235,12 +235,27 @@ function snowy_wp_stations_key()
 
 function snowy_wp_stations()
 {
-    return snowy_wp_cached(snowy_wp_stations_key(), SNOWY_WP_TTL_STATIONS, static function () {
+    $stations = snowy_wp_cached(snowy_wp_stations_key(), SNOWY_WP_TTL_STATIONS, static function () {
         $path = snowy_wp_regional_path('/stations/markers');
         $stations = $path === null ? null : snowy_wp_get($path);
 
         return $stations === null ? null : array_values($stations);
     });
+
+    return is_array($stations) ? array_map('snowy_wp_station_today', $stations) : $stations;
+}
+
+/**
+ * La lluvia es el acumulado del dia de la ultima lectura: pasada la medianoche,
+ * una estacion que aun no ha vuelto a medir trae la de ayer.
+ */
+function snowy_wp_station_today($station)
+{
+    if (!empty($station['lastUpdate']) && wp_date('Y-m-d', intdiv((int) $station['lastUpdate'], 1000)) !== wp_date('Y-m-d')) {
+        $station['precipitation'] = null;
+    }
+
+    return $station;
 }
 
 /**

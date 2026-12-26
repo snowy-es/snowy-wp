@@ -93,7 +93,7 @@ function snowy_wp_speed($value, $decimals = 1)
  */
 function snowy_wp_credit($note = '')
 {
-    $stations = snowy_wp_stations();
+    $stations = snowy_wp_stations() ?: [];
     $count  = count($stations);
     $region = snowy_wp_region_label();
     $link   = sprintf('<a href="%s" target="_blank" rel="noopener"><strong>Snowy</strong></a>', SNOWY_WP_SITE);

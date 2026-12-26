@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) {
             <?php foreach ($columns as $key => $column) : ?>
             <?php $value = snowy_wp_station_value($s, $key, $day); ?>
             <?php $style = (string) apply_filters('snowy_wp_station_cell_style', '', $key, $value); ?>
-            <td class="<?php echo esc_attr(trim(($key === 'current' ? 'snowy-wp-val' : '') . ($style !== '' ? ' has-scale' : ''))); ?>"<?php echo $style !== '' ? ' style="' . esc_attr($style) . '"' : ''; ?> data-value="<?php echo esc_attr($value ?? ''); ?>"><?php echo snowy_wp_station_cell($s, $key, $value); ?></td>
+            <td class="<?php echo esc_attr(trim(($key === 'current' ? 'snowy-wp-val' : '') . ($style !== '' ? ' has-scale' : ''))); ?>"<?php echo $style !== '' ? ' style="' . esc_attr($style) . '"' : ''; ?> data-value="<?php echo esc_attr($value ?? ''); ?>"><span><?php echo snowy_wp_station_cell($s, $key, $value); ?></span></td>
             <?php endforeach; ?>
             <td><?php echo snowy_wp_network_badge($s['network'] ?? ''); ?></td>
         </tr>
