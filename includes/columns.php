@@ -19,7 +19,7 @@ function snowy_wp_station_columns($frozen = false)
 }
 
 /**
- * La lluvia y la racha son del día que se enseña: una estación que dejó de
+ * La lluvia, la racha y las temperaturas extremas son del día que se enseña: una estación que dejó de
  * medir ayer no puede salir con el acumulado de ayer como si fuera de hoy.
  */
 function snowy_wp_station_value($station, $key, $day)
@@ -32,11 +32,9 @@ function snowy_wp_station_value($station, $key, $day)
             $value = $read_on === $day ? ($station['precipitation'] ?? null) : null;
             break;
         case 'gust':
-            $value = ($today['date'] ?? $day) === $day ? ($today['gustMax'] ?? null) : null;
-            break;
         case 'tmax':
         case 'tmin':
-            $value = $today[$key] ?? null;
+            $value = ($today['date'] ?? $day) === $day ? ($today[$key === 'gust' ? 'gustMax' : $key] ?? null) : null;
             break;
         default:
             $value = $station[$key] ?? null;
